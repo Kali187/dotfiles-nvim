@@ -661,6 +661,61 @@ local plugins = {
 		config = function()
 			require("inc_rename").setup()
 		end
+	},
+	-- iOS / macOS apps: build, run on simulators and devices, tests, debugging.
+	-- Loads on a Swift buffer, an :Xcodebuild* command or a <leader>i key.
+	-- (<leader>x belongs to trouble.nvim, so Xcode lives under <leader>i.)
+	{
+		"wojciech-kulik/xcodebuild.nvim",
+		dependencies = {
+			"nvim-telescope/telescope.nvim",
+			"MunifTanjim/nui.nvim",
+			"mfussenegger/nvim-dap",
+			"nvim-treesitter/nvim-treesitter", -- Quick test framework support
+		},
+		ft = { "swift" },
+		cmd = { "XcodebuildSetup", "XcodebuildPicker" },
+		keys = {
+			{ "<leader>ii",    "<cmd>XcodebuildPicker<cr>",                  desc = "Xcode: all actions" },
+			{ "<leader>is",    "<cmd>XcodebuildSetup<cr>",                   desc = "Xcode: set up project" },
+			{ "<leader>if",    "<cmd>XcodebuildProjectManager<cr>",          desc = "Xcode: project files" },
+			{ "<leader>ib",    "<cmd>XcodebuildBuild<cr>",                   desc = "Xcode: build" },
+			{ "<leader>iB",    "<cmd>XcodebuildBuildForTesting<cr>",         desc = "Xcode: build for testing" },
+			{ "<leader>ir",    "<cmd>XcodebuildBuildRun<cr>",                desc = "Xcode: build and run" },
+			{ "<leader>iR",    "<cmd>XcodebuildRun<cr>",                     desc = "Xcode: run without building" },
+			{ "<leader>ik",    "<cmd>XcodebuildCancel<cr>",                  desc = "Xcode: cancel" },
+			{ "<leader>it",    "<cmd>XcodebuildTest<cr>",                    desc = "Xcode: run tests" },
+			{ "<leader>it",    "<cmd>XcodebuildTestSelected<cr>",            desc = "Xcode: run selected tests", mode = "v" },
+			{ "<leader>iT",    "<cmd>XcodebuildTestClass<cr>",               desc = "Xcode: run test class" },
+			{ "<leader>i.",    "<cmd>XcodebuildTestRepeat<cr>",              desc = "Xcode: repeat last tests" },
+			{ "<leader>ie",    "<cmd>XcodebuildTestExplorerToggle<cr>",      desc = "Xcode: test explorer" },
+			{ "<leader>il",    "<cmd>XcodebuildToggleLogs<cr>",              desc = "Xcode: logs" },
+			{ "<leader>ic",    "<cmd>XcodebuildToggleCodeCoverage<cr>",      desc = "Xcode: code coverage" },
+			{ "<leader>iC",    "<cmd>XcodebuildShowCodeCoverageReport<cr>",  desc = "Xcode: coverage report" },
+			{ "<leader>iv",    "<cmd>XcodebuildSelectDevice<cr>",            desc = "Xcode: select device" },
+			{ "<leader>ip",    "<cmd>XcodebuildPreviewGenerateAndShow<cr>",  desc = "Xcode: generate preview" },
+			{ "<leader>ix",    "<cmd>XcodebuildQuickfixLine<cr>",            desc = "Xcode: quick fix line" },
+			{ "<leader>ia",    "<cmd>XcodebuildCodeActions<cr>",             desc = "Xcode: code actions" },
+			-- Debugging (lldb-dap from Xcode 16+, no codelldb needed)
+			{ "<leader>idd",   function() require("xcodebuild.integrations.dap").build_and_debug() end,           desc = "Xcode: build and debug" },
+			{ "<leader>idr",   function() require("xcodebuild.integrations.dap").debug_without_build() end,       desc = "Xcode: debug without building" },
+			{ "<leader>idt",   function() require("xcodebuild.integrations.dap").debug_tests() end,               desc = "Xcode: debug tests" },
+			{ "<leader>idT",   function() require("xcodebuild.integrations.dap").debug_class_tests() end,         desc = "Xcode: debug test class" },
+			{ "<leader>idb",   function() require("xcodebuild.integrations.dap").toggle_breakpoint() end,         desc = "Xcode: toggle breakpoint" },
+			{ "<leader>idm",   function() require("xcodebuild.integrations.dap").toggle_message_breakpoint() end, desc = "Xcode: message breakpoint" },
+			{ "<leader>idx",   function() require("xcodebuild.integrations.dap").terminate_session() end,         desc = "Xcode: stop debugger" },
+		},
+		config = function()
+			require "plugin-configs.xcodebuild"
+		end
+	},
+	-- SwiftLint diagnostics (only in projects with a .swiftlint.yml)
+	{
+		"mfussenegger/nvim-lint",
+		event = { "BufReadPost", "BufNewFile" },
+		config = function()
+			require "plugin-configs.nvim-lint"
+		end
 	} }
 
 return plugins
