@@ -69,3 +69,7 @@ vim.cmd [[
 	nnoremap <silent> <leader>ddbp :lua require"dap".toggle_breakpoint()<CR>
 	nnoremap <silent> <leader>ddbpc :lua require"dap".set_breakpoint(vim.fn.input("Breakpoint condition: "))<CR>
 ]]
+
+-- Highlight the line where execution has stopped (swift.org Neovim guide)
+vim.api.nvim_set_hl(0, "DapStopped", { default = true, link = "Visual" })
+vim.fn.sign_define("DapStopped", { text = "▶", texthl = "DapStopped", linehl = "DapStopped" })

@@ -11,6 +11,7 @@ local ensure_installed = {
 	"javascript",
 	"python",
 	"go",
+	"swift",
 	"css",
 	"json",
 	"yaml",
