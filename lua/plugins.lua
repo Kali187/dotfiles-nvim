@@ -663,7 +663,8 @@ local plugins = {
 		end
 	},
 	-- iOS / macOS apps: build, run on simulators and devices, tests, debugging.
-	-- Loads on a Swift buffer, an :Xcodebuild* command or a <leader>i key.
+	-- Loads on a Swift buffer, a <leader>i key or one of the commands in `cmd`
+	-- (the ones typed by hand; the rest exist once the plugin has loaded).
 	-- (<leader>x belongs to trouble.nvim, so Xcode lives under <leader>i.)
 	{
 		"wojciech-kulik/xcodebuild.nvim",
@@ -674,7 +675,13 @@ local plugins = {
 			"nvim-treesitter/nvim-treesitter", -- Quick test framework support
 		},
 		ft = { "swift" },
-		cmd = { "XcodebuildSetup", "XcodebuildPicker" },
+		cmd = {
+			"XcodebuildSetup", "XcodebuildPicker", "XcodebuildProjectManager",
+			"XcodebuildBuild", "XcodebuildBuildRun", "XcodebuildRun", "XcodebuildCleanBuild",
+			"XcodebuildTest", "XcodebuildTestClass", "XcodebuildTestNearest",
+			"XcodebuildTestExplorerToggle", "XcodebuildToggleLogs",
+			"XcodebuildSelectScheme", "XcodebuildSelectDevice", "XcodebuildOpenInXcode",
+		},
 		keys = {
 			{ "<leader>ii",    "<cmd>XcodebuildPicker<cr>",                  desc = "Xcode: all actions" },
 			{ "<leader>is",    "<cmd>XcodebuildSetup<cr>",                   desc = "Xcode: set up project" },

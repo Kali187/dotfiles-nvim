@@ -8,6 +8,21 @@ lint.linters_by_ft = {
 	swift = { "swiftlint" },
 }
 
+-- nvim-lint's built-in swiftlint linter caches the first .swiftlint.yml it
+-- finds for the whole session, so a second project would be linted with the
+-- first one's rules. This version looks the config up for each buffer.
+local swiftlint = require("lint.linters.swiftlint")()
+lint.linters.swiftlint = function()
+	local config = vim.fs.find(".swiftlint.yml", {
+		upward = true,
+		path = vim.fs.dirname(vim.api.nvim_buf_get_name(0)),
+	})[1]
+	return vim.tbl_extend("force", swiftlint, {
+		stdin = false,
+		args = { "lint", "--force-exclude", "--use-alternative-excluding", "--config", config },
+	})
+end
+
 local function should_lint(bufnr)
 	local name = vim.api.nvim_buf_get_name(bufnr)
 	if vim.bo[bufnr].filetype ~= "swift" or vim.endswith(name, "swiftinterface") then
